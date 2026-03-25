@@ -13,6 +13,7 @@ import DownloadApp from '../Pages/DownloadApp';
 import Profile from '../Pages/Profile';
 import SwitchNetworks from '../Pages/SwitchNetworks';
 import SignInWithEthereum from '../Pages/SignInWithEthereum';
+import WatchAddress from '../Pages/WatchAddress';
 
 import { getAppIcon, getAppName } from '../../defaultConfig';
 import { ConnectKitThemeProvider } from '../ConnectKitThemeProvider/ConnectKitThemeProvider';
@@ -54,6 +55,8 @@ const ConnectModal: React.FC<{
       context.setRoute(routes.PROFILE);
     } else if (context.route === routes.SWITCHNETWORKS) {
       context.setRoute(routes.PROFILE);
+    } else if (context.route === routes.WATCHADDRESS) {
+      context.setRoute(routes.CONNECTORS);
     } else if (context.route === routes.DOWNLOAD) {
       context.setRoute(routes.CONNECT);
     } else {
@@ -71,6 +74,7 @@ const ConnectModal: React.FC<{
     profile: <Profile />,
     switchNetworks: <SwitchNetworks />,
     signInWithEthereum: <SignInWithEthereum />,
+    watchAddress: <WatchAddress />,
   };
 
   function hide() {

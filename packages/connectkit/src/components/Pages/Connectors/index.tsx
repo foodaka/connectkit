@@ -93,6 +93,13 @@ const Wallets: React.FC = () => {
               )}
             </>
           )}
+          <LearnMoreContainer>
+            <LearnMoreButton
+              onClick={() => context.setRoute(routes.WATCHADDRESS)}
+            >
+              Watch Address
+            </LearnMoreButton>
+          </LearnMoreContainer>
           {context.options?.disclaimer && (
             <Disclaimer style={{ visibility: 'hidden', pointerEvents: 'none' }}>
               <div>{context.options?.disclaimer}</div>

@@ -28,5 +28,14 @@ export { default as useIsMounted } from './hooks/useIsMounted'; // Useful for ap
 export { useChains } from './hooks/useChains';
 export { useChainIsSupported } from './hooks/useChainIsSupported';
 
+// Watch connector
+export {
+  watchConnector,
+  setWatchAddress,
+  getWatchAddress,
+  WATCH_CONNECTOR_ID,
+  WatchModeError,
+} from './connectors/watchConnector';
+
 // TODO: Make this private
 export { default as ConnectKitModalDemo } from './components/ConnectModal/demo';

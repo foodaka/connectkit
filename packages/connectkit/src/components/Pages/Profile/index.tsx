@@ -3,6 +3,7 @@ import { useContext } from '../../ConnectKit';
 import {
   isAaveAccountConnector,
   isSafeConnector,
+  isWatchConnector,
   nFormatter,
   truncateEthAddress,
 } from '../../../utils';
@@ -53,6 +54,7 @@ const Profile: React.FC<{ closeModal?: () => void }> = ({ closeModal }) => {
 
   const { address, isConnected, connector, chain } = useAccount();
   const isAaveAccount = isAaveAccountConnector(connector?.id);
+  const isWatch = isWatchConnector(connector?.id);
   const { data: connectorClient } = useConnectorClient({
     connector,
   });
@@ -105,9 +107,16 @@ const Profile: React.FC<{ closeModal?: () => void }> = ({ closeModal }) => {
             <Avatar address={address} />
           </AvatarInner>
         </AvatarContainer>
+        {isWatch && (
+          <ModalBody>
+            <strong>Watching</strong>
+          </ModalBody>
+        )}
         <ModalH1>
           <CopyToClipboard string={address}>
-            {ensName ?? truncateEthAddress(address, separator)}
+            {isWatch
+              ? (ensName ?? address)
+              : (ensName ?? truncateEthAddress(address, separator))}
           </CopyToClipboard>
         </ModalH1>
         {context?.options?.hideBalance ? null : (

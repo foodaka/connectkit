@@ -21,6 +21,10 @@ export function useAaveAccountConnector() {
   return useConnector('aaveAccountProvider');
 }
 
+export function useWatchConnector() {
+  return useConnector('watch');
+}
+
 export function useInjectedConnector(uuid?: string) {
   /*
   options: {

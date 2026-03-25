@@ -40,6 +40,7 @@ export const routes = {
   PROFILE: 'profile',
   SWITCHNETWORKS: 'switchNetworks',
   SIGNINWITHETHEREUM: 'signInWithEthereum',
+  WATCHADDRESS: 'watchAddress',
 };
 
 type Connector = {

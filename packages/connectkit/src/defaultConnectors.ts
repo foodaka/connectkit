@@ -11,6 +11,7 @@ import {
   EthereumProviderOptions as AaveAccountOptions,
   aaveAccountConnector,
 } from '@aave/account';
+import { watchConnector } from './connectors/watchConnector';
 
 type DefaultConnectorsProps = {
   app: {
@@ -83,6 +84,9 @@ const defaultConnectors = ({
     })
   );
   */
+
+  // Always include the watch connector (inert unless setWatchAddress is called)
+  connectors.push(watchConnector);
 
   return connectors;
 };

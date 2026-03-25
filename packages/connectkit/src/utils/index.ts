@@ -97,6 +97,9 @@ export const isPortoConnector = (connectorId?: string) =>
 
 export const isSafeConnector = (connectorId?: string) => connectorId === 'safe';
 
+export const isWatchConnector = (connectorId?: string) =>
+  connectorId === 'watch';
+
 export const isInjectedConnector = (connectorId?: string) =>
   connectorId === 'injected';
 

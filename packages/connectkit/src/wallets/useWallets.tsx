@@ -3,7 +3,11 @@ import { Connector } from 'wagmi';
 import { useConnectors } from '../hooks/useConnectors';
 import { walletConfigs, WalletConfigProps } from './walletConfigs';
 import { useContext } from '../components/ConnectKit';
-import { isCoinbaseWalletConnector, isInjectedConnector } from '../utils';
+import {
+  isCoinbaseWalletConnector,
+  isInjectedConnector,
+  isWatchConnector,
+} from '../utils';
 
 export type WalletProps = {
   id: string;
@@ -72,6 +76,8 @@ export const useWallets = (): WalletProps[] => {
 
   return (
     wallets
+      // remove watch connector from wallet list (it's accessed via the Watch Address page)
+      .filter((wallet) => !isWatchConnector(wallet.id))
       // remove duplicate ids
       .filter(
         (wallet, index, self) =>
